@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12243a" />
+  <meta name="description" content="CampusCare is a university complaint management system project prototype for students and campus administrators." />
+  <title>CampusCare | University Complaint Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CampusCare home">
+        <span class="brand-mark">C<span>+</span></span>
+        <span><strong>CampusCare</strong><small>STUDENT SERVICES</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="complaints"><span class="nav-icon">▤</span> All complaints <span class="nav-count" id="navComplaintCount">0</span></button>
+        <button class="nav-item" data-view="new"><span class="nav-icon">＋</span> Submit a complaint</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Campus support is here to help make things better.</p>
+          <button class="text-button" id="helpButton">How it works <span>→</span></button>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar" id="profileAvatar">ST</div>
+          <div class="profile-copy"><strong id="profileName">Student User</strong><small id="profileRole">Student account</small></div>
+          <button class="icon-button" id="profileMenu" aria-label="Switch role" title="Switch demo role">⋯</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch theme">☾</button>
+          <button class="icon-button notification-button" aria-label="Notifications" title="Demo notifications">♧<i></i></button>
+          <div class="top-avatar" id="topAvatar">ST</div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CAMPUS, YOUR VOICE</div>
+            <h1 id="pageTitle">Good evening, Student <span class="wave">✦</span></h1>
+            <p class="page-subtitle" id="pageSubtitle">Every concern matters. Let’s make campus life better, together.</p>
+          </div>
+          <button class="primary-button" id="headerNewComplaint"><span>＋</span> New complaint</button>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total complaints</span><span class="stat-icon purple">▤</span></div>
+            <div class="stat-value" id="statTotal">0</div><div class="stat-foot"><span class="dot neutral"></span> All submitted reports</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Pending review</span><span class="stat-icon amber">◷</span></div>
+            <div class="stat-value" id="statPending">0</div><div class="stat-foot"><span class="dot amber-dot"></span> Waiting for action</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>In progress</span><span class="stat-icon blue">↗</span></div>
+            <div class="stat-value" id="statProgress">0</div><div class="stat-foot"><span class="dot blue-dot"></span> Currently being handled</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div>
+            <div class="stat-value" id="statResolved">0</div><div class="stat-foot"><span class="dot green-dot"></span> Issues taken care of</div>
+          </article>
+        </div>
+
+        <section class="panel overview-panel" id="overviewPanel">
+          <div class="panel-heading">
+            <div><h2>Recent complaints</h2><p>A quick look at the latest campus concerns.</p></div>
+            <button class="subtle-button" id="viewAllButton">View all <span>→</span></button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>COMPLAINT</th><th>CATEGORY</th><th>SUBMITTED</th><th>STATUS</th><th></th></tr></thead>
+              <tbody id="recentTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="recentEmpty"><div class="empty-icon">▤</div><strong>No complaints yet</strong><p>Submit your first complaint and it will appear here.</p><button class="primary-button" id="emptyNewButton">＋ Submit complaint</button></div>
+        </section>
+
+        <section class="panel hidden" id="complaintsPanel">
+          <div class="panel-heading list-heading">
+            <div><h2 id="listHeading">All complaints</h2><p id="listDescription">Review and track complaints submitted to campus services.</p></div>
+            <button class="primary-button" id="listNewButton">＋ New complaint</button>
+          </div>
+          <div class="filter-row">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search complaints..." /></label>
+            <select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option><option>Rejected</option></select>
+            <select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option><option>Facilities</option><option>IT & Wi-Fi</option><option>Cleanliness</option><option>Academic</option><option>Safety</option><option>Other</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>COMPLAINT</th><th>CATEGORY</th><th>SUBMITTED BY</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead>
+              <tbody id="allTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="listEmpty"><div class="empty-icon">⌕</div><strong>No matching complaints</strong><p>Try another search or change the filters.</p></div>
+        </section>
+
+        <section class="panel form-panel hidden" id="newPanel">
+          <div class="panel-heading"><div><h2>Tell us what happened</h2><p>Share the details below. The right team will review your concern.</p></div><span class="form-step">FORM <b>01</b> / 01</span></div>
+          <form id="complaintForm">
+            <div class="form-grid">
+              <label class="field full"><span>Complaint title <b>*</b></span><input name="title" required minlength="5" maxlength="100" placeholder="e.g. Wi-Fi not working in the library" /><small>Keep it short and specific.</small></label>
+              <label class="field"><span>Category <b>*</b></span><select name="category" required><option value="">Select a category</option><option>Facilities</option><option>IT & Wi-Fi</option><option>Cleanliness</option><option>Academic</option><option>Safety</option><option>Other</option></select></label>
+              <label class="field"><span>Campus location <b>*</b></span><input name="location" required maxlength="100" placeholder="e.g. Central Library, 2nd floor" /></label>
+              <label class="field full"><span>Description <b>*</b></span><textarea name="description" required minlength="15" maxlength="1500" rows="5" placeholder="Describe the issue, when it happened, and how it affects you..."></textarea><small>Do not include passwords or other sensitive personal information.</small></label>
+              <label class="field"><span>Priority</span><select name="priority"><option>Normal</option><option>Low</option><option>High</option></select></label>
+              <label class="field"><span>Preferred department</span><select name="department"><option value="Unassigned">Let admin assign</option><option>IT Support</option><option>Facilities</option><option>Academic Office</option><option>Security</option><option>Cleaning Services</option></select></label>
+            </div>
+            <div class="form-footer"><p><span class="required-mark">*</span> Required fields</p><div><button type="button" class="subtle-button" id="cancelForm">Cancel</button><button type="submit" class="primary-button">Submit complaint <span>→</span></button></div></div>
+          </form>
+        </section>
+
+        <section class="panel hidden" id="detailPanel">
+          <button class="back-button" id="backFromDetail">← Back to complaints</button>
+          <div id="detailContent"></div>
+        </section>
+
+        <section class="bottom-grid" id="bottomGrid">
+          <article class="panel tips-panel">
+            <div class="panel-heading"><div><h2>How it works</h2><p>Three simple steps to get support.</p></div><span class="mini-spark">✳</span></div>
+            <div class="steps">
+              <div class="step"><span class="step-number">01</span><div><strong>Tell us about it</strong><p>Submit your concern with a clear description and location.</p></div></div>
+              <div class="step"><span class="step-number">02</span><div><strong>We route it to the right team</strong><p>Your complaint is reviewed and assigned to a department.</p></div></div>
+              <div class="step"><span class="step-number">03</span><div><strong>Track the progress</strong><p>Check your dashboard for status updates and resolution.</p></div></div>
+            </div>
+          </article>
+          <article class="panel note-panel">
+            <div class="note-art"><span class="note-star">✦</span><span class="note-ring"></span><span class="note-dot"></span></div>
+            <div class="note-content"><span class="note-label">A BETTER CAMPUS STARTS HERE</span><h2>Your voice<br>makes a difference.</h2><p>Thoughtful reports help the university understand what needs attention.</p><button class="text-button" id="noteNewButton">Share a concern <span>→</span></button></div>
+          </article>
+        </section>
+        <footer class="footer"><span>© 2026 CampusCare</span><span>Made for a better campus <b>♥</b></span><span class="local-storage-note">Frontend-only demo · Data saved in this browser</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-check">✓</span><span id="toastMessage">Done</span></div>
+  <dialog id="roleDialog" class="role-dialog">
+    <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="Close">×</button></form>
+    <div class="dialog-icon">⇄</div><h2>Switch demo role</h2><p>Preview the interface as a student or administrator. This is a frontend demonstration, not secure authentication.</p>
+    <div class="role-options"><button class="role-option" data-role="student"><span class="role-option-icon">🎓</span><span><strong>Student</strong><small>Submit and track your own complaints</small></span><span class="role-arrow">→</span></button><button class="role-option" data-role="admin"><span class="role-option-icon">🛡</span><span><strong>Administrator</strong><small>Review and update all demo complaints</small></span><span class="role-arrow">→</span></button></div>
+  </dialog>
+  <dialog id="helpDialog" class="role-dialog">
+    <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="Close">×</button></form>
+    <div class="dialog-icon">✦</div><h2>How CampusCare works</h2><p>1. Submit a complaint with a title, category, location, and description.<br><br>2. Open the administrator view using the profile menu to assign a department and update the status.<br><br>3. Switch back to the student view to track progress. This demo stores information in your browser only.</p><button class="primary-button dialog-main-button" id="helpOkay">Got it</button>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>
